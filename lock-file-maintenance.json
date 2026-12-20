@@ -7,6 +7,12 @@
   },
   "packageRules": [
     {
+      "description": "One lock refresh branch per manager, so the npm refresh can automerge even where a Terraform, Cargo or uv refresh in the same repository waits for review",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "additionalBranchPrefix": "{{manager}}-",
+      "commitMessageSuffix": "({{manager}})"
+    },
+    {
       "description": "Automerge npm lock file refreshes once every status check passes. npm is the one ecosystem where minimum release age still applies to them; the others wait for review",
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["lockFileMaintenance"],
