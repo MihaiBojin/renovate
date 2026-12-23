@@ -1,7 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Hold an update back until its release has been public for 3 days, and hide updates that have not aged yet instead of raising a PR that cannot merge.",
+  "description": "Hold an update back until its release has been public for 3 days, and hide updates that have not aged yet instead of raising a PR that cannot merge. npm and pnpm apply the same 3 days when they regenerate a lock file.",
   "minimumReleaseAge": "3 days",
+  "minimumReleaseAgePackageManagerSync": true,
   "internalChecksFilter": "strict",
   "packageRules": [
     {

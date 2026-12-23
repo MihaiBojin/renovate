@@ -31,6 +31,13 @@ opt-in profiles you compose on top of it.
 The baseline already pulls in `release-age` and `security-alerts`, so you only
 reference those directly if you are composing a baseline of your own.
 
+`release-age` sets the experimental `minimumReleaseAgePackageManagerSync`, which
+has npm and pnpm apply the 3-day wait when they regenerate a lock file. Without
+it, `renovate/stability-days` stays pending on every npm lock refresh and none
+automerges. A pnpm repo also needs a pnpm version that applies the wait strictly
+in `package.json`, such as `"engines": {"pnpm": ">=12.3.0"}`: Renovate cannot
+tell that version from the lock file.
+
 ## Composing
 
 Batch updates into one PR and merge it once the checks pass, weekly:
