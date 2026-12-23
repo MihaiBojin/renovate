@@ -34,9 +34,10 @@ reference those directly if you are composing a baseline of your own.
 `release-age` sets the experimental `minimumReleaseAgePackageManagerSync`, which
 has npm and pnpm apply the 3-day wait when they regenerate a lock file. Without
 it, `renovate/stability-days` stays pending on every npm lock refresh and none
-automerges. A pnpm repo also needs a pnpm version that applies the wait strictly
-in `package.json`, such as `"engines": {"pnpm": ">=12.3.0"}`: Renovate cannot
-tell that version from the lock file.
+automerges. A pnpm repo also has to name a pnpm version that applies the wait
+strictly, because Renovate cannot tell it from the lock file. Set
+`"constraints": {"pnpm": ">=12.3.0"}` in the repo's Renovate config, or
+`engines.pnpm` in `package.json`.
 
 ## Composing
 
