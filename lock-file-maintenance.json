@@ -19,8 +19,8 @@
       "automerge": true
     },
     {
-      "description": "Minimum Release Age cannot be enforced for lockFileMaintenance on non-npm ecosystems — the package manager controls version resolution",
-      "matchDatasources": ["!npm"],
+      "description": "Minimum Release Age cannot be enforced for lockFileMaintenance on non-npm ecosystems: the package manager controls version resolution. This matches the manager because a lock refresh has no datasource, so matchDatasources never matches it",
+      "matchManagers": ["!npm"],
       "matchUpdateTypes": ["lockFileMaintenance"],
       "minimumReleaseAge": null,
       "prBodyNotes": [
